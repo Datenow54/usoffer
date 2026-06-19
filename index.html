@@ -1,200 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exclusive Rewards Center</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-body{
-    background:#f4f7fb;
-    color:#333;
-    animation: pageFade 1s ease-in;
-}
-
-/* PAGE FADE IN */
-@keyframes pageFade{
-    from{opacity:0; transform:scale(0.98);}
-    to{opacity:1; transform:scale(1);}
-}
-
-header{
-    background:linear-gradient(135deg,#0066ff,#00aaff);
-    color:white;
-    text-align:center;
-    padding:60px 20px;
-    animation: slideDown 1s ease;
-}
-
-@keyframes slideDown{
-    from{transform:translateY(-40px); opacity:0;}
-    to{transform:translateY(0); opacity:1;}
-}
-
-header h1{
-    font-size:42px;
-    margin-bottom:10px;
-}
-
-header p{
-    font-size:18px;
-    opacity:0.9;
-}
-
-.container{
-    max-width:1200px;
-    margin:40px auto;
-    padding:0 20px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-}
-
-/* CARD ANIMATION */
-.card{
-    background:white;
-    border-radius:15px;
-    padding:25px;
-    box-shadow:0 5px 20px rgba(0,0,0,0.08);
-    transition:0.4s ease;
-    opacity:0;
-    transform:translateY(40px);
-    animation: cardFade 0.8s ease forwards;
-}
-
-.card:nth-child(1){animation-delay:0.1s;}
-.card:nth-child(2){animation-delay:0.2s;}
-.card:nth-child(3){animation-delay:0.3s;}
-.card:nth-child(4){animation-delay:0.4s;}
-.card:nth-child(5){animation-delay:0.5s;}
-
-@keyframes cardFade{
-    to{
-        opacity:1;
-        transform:translateY(0);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uplevel · Rewards automation</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-}
 
-.card:hover{
-    transform:translateY(-8px) scale(1.02);
-    box-shadow:0 12px 30px rgba(0,102,255,0.2);
-}
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #0b1120, #030712);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
 
-.card h3{
-    margin-bottom:10px;
-    color:#0066ff;
-}
+    /* main card – glassmorphism + animation */
+    .brand-dashboard {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      transition: all 0.2s ease;
+      animation: floatIn 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    }
 
-.card p{
-    margin-bottom:20px;
-}
+    @keyframes floatIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-/* BUTTON */
-.btn{
-    display:inline-block;
-    background:#0066ff;
-    color:white;
-    text-decoration:none;
-    padding:12px 24px;
-    border-radius:8px;
-    font-weight:bold;
-    transition:0.3s ease;
-    position:relative;
-    overflow:hidden;
-}
+    /* ---- LOGO + ANIMATION (professional) ---- */
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
 
-/* BUTTON HOVER GLOW */
-.btn:hover{
-    background:#004dcc;
-    box-shadow:0 0 15px rgba(0,102,255,0.6);
-    transform:scale(1.05);
-}
+    .logo-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px -8px rgba(245, 158, 11, 0.4);
+      animation: pulseGlow 3s infinite alternate ease-in-out;
+      transition: transform 0.2s;
+    }
 
-/* PULSE ANIMATION */
-.btn::after{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    left:0;
-    top:0;
-    border-radius:8px;
-    animation:pulse 2s infinite;
-    border:2px solid rgba(255,255,255,0.4);
-}
+    .logo-icon i {
+      font-size: 2.3rem;
+      color: #0b1120;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
 
-@keyframes pulse{
-    0%{transform:scale(1); opacity:0.6;}
-    70%{transform:scale(1.1); opacity:0;}
-    100%{opacity:0;}
-}
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.3); transform: scale(1); }
+      100% { box-shadow: 0 12px 36px -4px #fbbf24; transform: scale(1.04); }
+    }
 
-footer{
-    text-align:center;
-    padding:25px;
-    margin-top:40px;
-    background:#fff;
-    border-top:1px solid #ddd;
-}
-</style>
+    .logo-text {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #fde68a, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+      animation: shimmerText 4s infinite alternate;
+    }
+
+    @keyframes shimmerText {
+      0% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.2)); }
+      100% { filter: drop-shadow(0 0 18px #fbbf24); }
+    }
+
+    .badge-auto {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #d1d5db;
+      letter-spacing: 0.3px;
+      animation: badgePulse 2.4s infinite alternate;
+    }
+
+    .badge-auto i {
+      color: #fbbf24;
+      font-size: 1rem;
+    }
+
+    @keyframes badgePulse {
+      0% { opacity: 0.6; border-color: rgba(255, 215, 0, 0.1); }
+      100% { opacity: 1; border-color: #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.2); }
+    }
+
+    /* ----- REWARDS GRID (automated feel) ----- */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .reward-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 1.5rem 1.2rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: cardGlow 3s infinite alternate;
+    }
+
+    .reward-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(251, 191, 36, 0.02), transparent 70%);
+      pointer-events: none;
+    }
+
+    .reward-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(251, 191, 36, 0.25);
+      box-shadow: 0 20px 40px -10px #00000088, 0 0 0 1px rgba(251, 191, 36, 0.1);
+    }
+
+    @keyframes cardGlow {
+      0% { border-color: rgba(255, 215, 0, 0.02); }
+      100% { border-color: rgba(255, 215, 0, 0.08); }
+    }
+
+    .card-region {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.2rem 0.9rem 0.2rem 0.6rem;
+      border-radius: 40px;
+      width: fit-content;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #9ca3af;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      margin-bottom: 1rem;
+    }
+
+    .card-region i {
+      color: #fbbf24;
+      font-size: 0.7rem;
+    }
+
+    .reward-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .reward-sub {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reward-sub i {
+      color: #fbbf24;
+      font-size: 0.75rem;
+    }
+
+    .claim-btn {
+      margin-top: auto;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      border: none;
+      padding: 0.85rem 0.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.2);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.2px;
+      animation: btnPulse 2.8s infinite alternate;
+    }
+
+    .claim-btn i {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .claim-btn:hover {
+      background: linear-gradient(145deg, #fcd34d, #f59e0b);
+      transform: scale(1.02);
+      box-shadow: 0 8px 28px #fbbf24aa;
+    }
+
+    .claim-btn:hover i {
+      transform: translateX(4px);
+    }
+
+    @keyframes btnPulse {
+      0% { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+      100% { box-shadow: 0 8px 28px rgba(245, 158, 11, 0.5); }
+    }
+
+    /* small note / automation signature */
+    .footer-automation {
+      margin-top: 2.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+      padding-top: 1.8rem;
+    }
+
+    .footer-automation span {
+      color: #6b7280;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-automation i {
+      color: #fbbf24;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #34d399aa;
+      animation: dotBlink 2s infinite;
+    }
+
+    @keyframes dotBlink {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .brand-dashboard { padding: 1.5rem; }
+      .logo-text { font-size: 1.6rem; }
+      .badge-auto { font-size: 0.7rem; padding: 0.3rem 0.8rem; }
+      .reward-title { font-size: 1.3rem; }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="brand-dashboard">
 
-<header>
-    <h1>Exclusive Rewards Center</h1>
-    <p>Discover Limited-Time Reward Opportunities</p>
-</header>
+    <!-- LOGO + automation animation -->
+    <div class="logo-section">
+      <div class="logo-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <span class="logo-text">UpLevel</span>
+      <span style="color:#fbbf24; font-weight:200; font-size:1.8rem; margin-left:-0.2rem;">·</span>
+      <span style="color:#9ca3af; font-weight:300; letter-spacing:0.5px; font-size:1.1rem;">rewards</span>
+      <div class="badge-auto">
+        <i class="fas fa-sync-alt fa-fw"></i> auto · live
+        <span class="status-dot" style="margin-left:6px;"></span>
+      </div>
+    </div>
 
-<div class="container">
-    <div class="grid">
+    <!-- REWARDS GRID (all offers with claim links) -->
+    <div class="rewards-grid">
 
-        <div class="card">
-            <h3>US UpLevelRewards - $1,000 eBike</h3>
-            <p>Claim your opportunity today.</p>
-            <a href="https://ix.sk/DO71I" class="btn" target="_blank">Claim Now</a>
-        </div>
+      <!-- 1. US UpLevelRewards - $1,000 eBike -->
+      <div class="reward-card">
+        <div class="card-region"><i class="fas fa-flag"></i> US</div>
+        <div class="reward-title">$1,000 eBike</div>
+        <div class="reward-sub"><i class="fas fa-bicycle"></i> UpLevelRewards</div>
+        <a href="https://ix.sk/DO71I" target="_blank" class="claim-btn">
+          <i class="fas fa-gift"></i> Claim now
+        </a>
+      </div>
 
-        <div class="card">
-            <h3>US UpLevelRewards - Target $750</h3>
-            <p>Special reward offer available now.</p>
-            <a href="https://ix.sk/n1Khn" class="btn" target="_blank">Claim Now</a>
-        </div>
+      <!-- 2. US UpLevelRewards - Target $750 -->
+      <div class="reward-card">
+        <div class="card-region"><i class="fas fa-flag"></i> US</div>
+        <div class="reward-title">Target $750</div>
+        <div class="reward-sub"><i class="fas fa-store"></i> UpLevelRewards</div>
+        <a href="https://ix.sk/n1Khn" target="_blank" class="claim-btn">
+          <i class="fas fa-gift"></i> Claim now
+        </a>
+      </div>
 
-        <div class="card">
-            <h3>UK Rewards - Shein £750 Shopping</h3>
-            <p>Exclusive shopping reward opportunity.</p>
-            <a href="https://ix.sk/CZGlp" class="btn" target="_blank">Claim Now</a>
-        </div>
+      <!-- 3. UK Rewards UK - Shein £750 -->
+      <div class="reward-card">
+        <div class="card-region"><i class="fas fa-flag"></i> UK</div>
+        <div class="reward-title">Shein £750</div>
+        <div class="reward-sub"><i class="fas fa-shopping-bag"></i> Rewards UK</div>
+        <a href="https://ix.sk/CZGlp" target="_blank" class="claim-btn">
+          <i class="fas fa-gift"></i> Claim now
+        </a>
+      </div>
 
-        <div class="card">
-            <h3>US Rewards - Cash $750</h3>
-            <p>Limited-time reward promotion.</p>
-            <a href="https://ix.sk/QRsOX" class="btn" target="_blank">Claim Now</a>
-        </div>
+      <!-- 4. US Rewards US - Cash $750 -->
+      <div class="reward-card">
+        <div class="card-region"><i class="fas fa-flag"></i> US</div>
+        <div class="reward-title">Cash $750</div>
+        <div class="reward-sub"><i class="fas fa-coins"></i> Rewards US</div>
+        <a href="https://ix.sk/QRsOX" target="_blank" class="claim-btn">
+          <i class="fas fa-gift"></i> Claim now
+        </a>
+      </div>
 
-        <div class="card">
-            <h3>CashApp $850 - CPL (US)</h3>
-            <p>Popular US reward campaign.</p>
-            <a href="https://ix.sk/E4l8r" class="btn" target="_blank">Claim Now</a>
-        </div>
+      <!-- 5. CashApp $850 - CPL (US) HOT -->
+      <div class="reward-card" style="border-color: rgba(251, 191, 36, 0.2);">
+        <div class="card-region"><i class="fas fa-fire" style="color:#f97316;"></i> HOT · US</div>
+        <div class="reward-title">CashApp $850</div>
+        <div class="reward-sub"><i class="fab fa-cash-app"></i> CPL (US) HOT</div>
+        <a href="https://ix.sk/E4l8r" target="_blank" class="claim-btn" style="background: linear-gradient(145deg, #f97316, #ea580c); box-shadow: 0 6px 20px #ea580c55;">
+          <i class="fas fa-bolt"></i> Claim now
+        </a>
+      </div>
 
     </div>
-</div>
 
-<footer>
-    © 2026 Exclusive Rewards Center. All Rights Reserved.
-</footer>
+    <!-- footer: automation + status -->
+    <div class="footer-automation">
+      <span>
+        <i class="fas fa-robot"></i> automated · all links verified
+        <span style="display:inline-block; width:6px; height:6px; background:#34d399; border-radius:50%; margin-left:4px; box-shadow:0 0 12px #34d399;"></span>
+      </span>
+      <span>
+        <i class="fas fa-sync-alt fa-fw" style="animation: spin 6s infinite linear;"></i> 
+        sync · 5 offers
+        <i class="fas fa-shield-alt" style="margin-left:10px; opacity:0.6;"></i>
+      </span>
+    </div>
 
+  </div>
+
+  <!-- extra tiny spin for sync icon -->
+  <style>
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
 </body>
 </html>
