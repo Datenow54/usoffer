@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive Rewards Center</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+    animation: pageFade 1s ease-in;
+}
+
+/* PAGE FADE IN */
+@keyframes pageFade{
+    from{opacity:0; transform:scale(0.98);}
+    to{opacity:1; transform:scale(1);}
+}
+
+header{
+    background:linear-gradient(135deg,#0066ff,#00aaff);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-40px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* CARD ANIMATION */
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.4s ease;
+    opacity:0;
+    transform:translateY(40px);
+    animation: cardFade 0.8s ease forwards;
+}
+
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.3s;}
+.card:nth-child(4){animation-delay:0.4s;}
+.card:nth-child(5){animation-delay:0.5s;}
+
+@keyframes cardFade{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 12px 30px rgba(0,102,255,0.2);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#0066ff;
+}
+
+.card p{
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    background:#0066ff;
+    color:white;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* BUTTON HOVER GLOW */
+.btn:hover{
+    background:#004dcc;
+    box-shadow:0 0 15px rgba(0,102,255,0.6);
+    transform:scale(1.05);
+}
+
+/* PULSE ANIMATION */
+.btn::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    left:0;
+    top:0;
+    border-radius:8px;
+    animation:pulse 2s infinite;
+    border:2px solid rgba(255,255,255,0.4);
+}
+
+@keyframes pulse{
+    0%{transform:scale(1); opacity:0.6;}
+    70%{transform:scale(1.1); opacity:0;}
+    100%{opacity:0;}
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    background:#fff;
+    border-top:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Exclusive Rewards Center</h1>
+    <p>Discover Limited-Time Reward Opportunities</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+
+        <div class="card">
+            <h3>US UpLevelRewards - $1,000 eBike</h3>
+            <p>Claim your opportunity today.</p>
+            <a href="https://ix.sk/DO71I" class="btn" target="_blank">Claim Now</a>
+        </div>
+
+        <div class="card">
+            <h3>US UpLevelRewards - Target $750</h3>
+            <p>Special reward offer available now.</p>
+            <a href="https://ix.sk/n1Khn" class="btn" target="_blank">Claim Now</a>
+        </div>
+
+        <div class="card">
+            <h3>UK Rewards - Shein £750 Shopping</h3>
+            <p>Exclusive shopping reward opportunity.</p>
+            <a href="https://ix.sk/CZGlp" class="btn" target="_blank">Claim Now</a>
+        </div>
+
+        <div class="card">
+            <h3>US Rewards - Cash $750</h3>
+            <p>Limited-time reward promotion.</p>
+            <a href="https://ix.sk/QRsOX" class="btn" target="_blank">Claim Now</a>
+        </div>
+
+        <div class="card">
+            <h3>CashApp $850 - CPL (US)</h3>
+            <p>Popular US reward campaign.</p>
+            <a href="https://ix.sk/E4l8r" class="btn" target="_blank">Claim Now</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Exclusive Rewards Center. All Rights Reserved.
+</footer>
+
+</body>
+</html>
